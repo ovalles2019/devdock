@@ -1,0 +1,41 @@
+[
+  {
+    "id": "python-fastapi-service",
+    "name": "Python FastAPI Service (Golden Path)",
+    "description": "Opinionated FastAPI microservice: Dockerfile, tests, and CI pre-wired to org standards.",
+    "files": [
+      {
+        "path": "README.md",
+        "content": "# {{SERVICE_NAME}}\n\nGolden-path FastAPI service scaffolded by DevDock.\n\n## Run locally\n\n```bash\npip install -r requirements.txt\nuvicorn app.main:app --reload\n```\n\n## Test\n\n```bash\npytest\n```\n"
+      },
+      {
+        "path": "requirements.txt",
+        "content": "fastapi==0.115.*\nuvicorn[standard]==0.30.*\npytest==8.*\nhttpx==0.27.*\n"
+      },
+      {
+        "path": "app/__init__.py",
+        "content": ""
+      },
+      {
+        "path": "app/main.py",
+        "content": "from fastapi import FastAPI\n\napp = FastAPI(title=\"{{SERVICE_NAME}}\")\n\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\", \"service\": \"{{SERVICE_NAME}}\"}\n"
+      },
+      {
+        "path": "tests/test_health.py",
+        "content": "from fastapi.testclient import TestClient\n\nfrom app.main import app\n\nclient = TestClient(app)\n\n\ndef test_health():\n    resp = client.get(\"/health\")\n    assert resp.status_code == 200\n    assert resp.json()[\"status\"] == \"ok\"\n"
+      },
+      {
+        "path": "Dockerfile",
+        "content": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "content": "name: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n      - run: pip install -r requirements.txt\n      - run: pytest\n"
+      },
+      {
+        "path": ".gitignore",
+        "content": "__pycache__/\n*.pyc\n.venv/\n.env\n"
+      }
+    ]
+  }
+]

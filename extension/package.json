@@ -1,0 +1,82 @@
+{
+  "name": "devdock",
+  "displayName": "DevDock — Internal Developer Portal",
+  "description": "Service catalog and golden-path scaffolding inside VS Code, backed by the DevDock Platform API.",
+  "version": "0.1.0",
+  "publisher": "oscar-valles",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devdock",
+          "title": "DevDock",
+          "icon": "media/devdock.svg"
+        }
+      ]
+    },
+    "views": {
+      "devdock": [
+        {
+          "id": "devdockServices",
+          "name": "Service Catalog"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "devdock.refreshCatalog",
+        "title": "DevDock: Refresh Service Catalog",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "devdock.scaffoldService",
+        "title": "DevDock: Scaffold New Service (Golden Path)"
+      },
+      {
+        "command": "devdock.openServiceDocs",
+        "title": "DevDock: Open Service Docs"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "devdock.refreshCatalog",
+          "when": "view == devdockServices",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DevDock",
+      "properties": {
+        "devdock.apiBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "Base URL of the DevDock Platform API."
+        },
+        "devdock.apiKey": {
+          "type": "string",
+          "default": "dev-local-key",
+          "description": "API key sent as X-API-Key. For a demo this is fine; production would use SSO."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}

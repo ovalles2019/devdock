@@ -1,0 +1,38 @@
+[
+  {
+    "id": "payments-api",
+    "name": "Payments API",
+    "owner": "Team Atlas",
+    "tier": "critical",
+    "health": "healthy",
+    "docs": "https://example.com/docs/payments-api",
+    "repo": "https://github.com/example-org/payments-api"
+  },
+  {
+    "id": "notifications-service",
+    "name": "Notifications Service",
+    "owner": "Team Beacon",
+    "tier": "standard",
+    "health": "degraded",
+    "docs": "https://example.com/docs/notifications",
+    "repo": "https://github.com/example-org/notifications-service"
+  },
+  {
+    "id": "ml-experiment-tracker",
+    "name": "ML Experiment Tracker",
+    "owner": "Platform Engineering",
+    "tier": "standard",
+    "health": "healthy",
+    "docs": "https://example.com/docs/ml-tracker",
+    "repo": "https://github.com/example-org/ml-experiment-tracker"
+  },
+  {
+    "id": "identity-gateway",
+    "name": "Identity Gateway",
+    "owner": "Team Sentinel",
+    "tier": "critical",
+    "health": "healthy",
+    "docs": "https://example.com/docs/identity-gateway",
+    "repo": "https://github.com/example-org/identity-gateway"
+  }
+]
